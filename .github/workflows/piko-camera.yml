@@ -26,6 +26,8 @@ jobs:
           git -C sblib checkout 004ccde253d158d7f0e4a6ec7ef4ba720d09f481
           $sa = Get-ChildItem sblib -Recurse -Filter sa.json | Select-Object -First 1
           Write-Host "sa.json: $($sa.FullName)"
+          Get-ChildItem sanny -Directory | Select-Object Name
+          New-Item -ItemType Directory -Force sanny/data/sa_sbl | Out-Null
           Copy-Item $sa.FullName sanny/data/sa_sbl/sa.json -Force
 
       - name: Compile PikoCamera
