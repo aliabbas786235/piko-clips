@@ -18,10 +18,3 @@ FullName
 D:\a\piko-clips\piko-clips\sanny\sanny.exe
 
 
-exit=
-
-FullName                               Length
---------                               ------
-D:\a\piko-clips\piko-clips\out\log.txt    163
-
-
