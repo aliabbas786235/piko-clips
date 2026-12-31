@@ -111,8 +111,8 @@ const Ball: React.FC<{p: V3; r?: number}> = ({p, r = 1.25}) => {
   }, [r]);
   return (<group position={p}>
     <mesh><sphereGeometry args={[r, 36, 26]} />
-      <meshStandardMaterial color="#ffb84d" emissive="#ff9a1f" emissiveIntensity={1.5} roughness={0.35} /></mesh>
-    {bulbs.map((b, i) => (<mesh key={i} position={b}><sphereGeometry args={[0.075, 8, 8]} />
+      <meshStandardMaterial color="#ffb84d" emissive="#ff9a1f" emissiveIntensity={0.85} roughness={0.35} /></mesh>
+    {bulbs.map((b, i) => (<mesh key={i} position={b}><sphereGeometry args={[0.11, 8, 8]} />
       <meshBasicMaterial color={i % 3 ? '#fff6cf' : '#ffe08a'} /></mesh>))}
     <pointLight intensity={60} distance={26} decay={1.6} color="#ffb84d" />
   </group>);
@@ -123,10 +123,10 @@ const Scene1: React.FC<{t: number; f: number}> = ({t, f}) => {
   const k = cl(t / 3.5);
   const ballY = lp(12.2, 9.8, sm(k));
   const crowd: any[] = [
-    ['goldman', -2.7, 7.2, 'cheer', 'grin'], ['woman', -1.3, 7.9, 'point', 'happy'],
-    ['youngman', 0.3, 7.0, 'cheer', 'happy'], ['youngwoman', 1.8, 8.0, 'wave', 'grin'],
-    ['man', 3.1, 7.3, 'point', 'surprised'], ['kid', -0.6, 8.8, 'bounce', 'happy'],
-    ['grandma', 2.9, 8.9, 'idle', 'happy'], ['shopper', -3.6, 8.8, 'wave', 'happy'],
+    ['goldman', -2.3, 5.6, 'cheer', 'grin'], ['woman', -1.15, 6.3, 'point', 'happy'],
+    ['youngman', 0.25, 5.5, 'cheer', 'happy'], ['youngwoman', 1.55, 6.4, 'wave', 'grin'],
+    ['man', 2.6, 5.7, 'point', 'surprised'], ['kid', -0.55, 7.0, 'bounce', 'happy'],
+    ['grandma', 2.5, 7.1, 'idle', 'happy'], ['shopper', -2.9, 7.0, 'wave', 'happy'],
   ];
   return (<group>
     <color attach="background" args={['#0b1030']} />
@@ -194,11 +194,11 @@ const Scene2: React.FC<{t: number; f: number}> = ({t, f}) => {
     off: rnd(i * 11 + 4) * 13, sway: rnd(i * 13 + 5) * 6.28,
   })), []);
   const crowd: any[] = [
-    ['woman', -2.5, 7.4, lt < 1.6 ? 'point' : 'shrug', lt < 1.6 ? 'happy' : 'worried'],
-    ['youngman', -1.0, 8.2, lt < 2 ? 'cheer' : 'slump', lt < 2 ? 'grin' : 'shock'],
-    ['goldman', 0.6, 7.2, 'point', lt < 1.8 ? 'happy' : 'worried'],
-    ['youngwoman', 2.2, 8.1, lt < 2.2 ? 'wave' : 'shrug', lt < 2.2 ? 'happy' : 'surprised'],
-    ['kid', 1.3, 9.2, 'bounce', 'surprised'], ['man', -3.5, 8.8, 'idle', 'worried'],
+    ['woman', -2.2, 5.9, lt < 1.6 ? 'point' : 'shrug', lt < 1.6 ? 'happy' : 'worried'],
+    ['youngman', -0.9, 6.6, lt < 2 ? 'cheer' : 'slump', lt < 2 ? 'grin' : 'shock'],
+    ['goldman', 0.55, 5.8, 'point', lt < 1.8 ? 'happy' : 'worried'],
+    ['youngwoman', 1.9, 6.5, lt < 2.2 ? 'wave' : 'shrug', lt < 2.2 ? 'happy' : 'surprised'],
+    ['kid', 1.15, 7.4, 'bounce', 'surprised'], ['man', -2.9, 7.0, 'idle', 'worried'],
   ];
   return (<group>
     <color attach="background" args={['#070b26']} />
