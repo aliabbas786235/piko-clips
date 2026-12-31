@@ -1,0 +1,7 @@
+exit=
+
+FullName                               Length
+--------                               ------
+D:\a\piko-clips\piko-clips\out\log.txt      7
+
+
