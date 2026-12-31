@@ -165,8 +165,8 @@ const Caption: React.FC<{f: number; width: number; height: number}> = ({f, width
   const k = width / 1080;
   return (
     <div style={{position: 'absolute', left: 0, right: 0, top: height * 0.845, transform: 'translateY(-50%)',
-      display: 'flex', justifyContent: 'center', alignItems: 'baseline', gap: 16 * k, padding: `0 ${40 * k}px`,
-      fontFamily: '"Archivo Black", Impact, sans-serif', fontSize: 66 * k, lineHeight: 1.1, letterSpacing: 0.4 * k, whiteSpace: 'nowrap'}}>
+      display: 'flex', justifyContent: 'center', alignItems: 'baseline', gap: 24 * k, padding: `0 ${40 * k}px`,
+      fontFamily: '"Archivo Black", Impact, sans-serif', fontSize: (WORDS.slice(a,b+1).reduce((n,w)=>n+w[0].length+1,0) > 26 ? 44 : WORDS.slice(a,b+1).reduce((n,w)=>n+w[0].length+1,0) > 20 ? 54 : 66) * k, lineHeight: 1.1, letterSpacing: 0.4 * k, whiteSpace: 'nowrap'}}>
       {WORDS.slice(a, b + 1).map((w, i) => {
         const spoken = t >= w[1], current = spoken && t < w[2] + 0.08;
         const pop = current ? 1 + 0.16 * Math.max(0, 1 - (t - w[1]) / 0.14) : 1;
