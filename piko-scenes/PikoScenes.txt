@@ -9,7 +9,6 @@
 script_name {name} 'pikoscn'
 
 wait {time} 2000
-use_text_commands {state} true
 
 int menuOpen = false
 int sel = 1
@@ -542,39 +541,69 @@ end
 
 
 function DRAW_MENU(sel: int)
-    draw_rect {pos} 320.0 224.0 {size} 430.0 330.0 {rgb} 0x00 0x00 0x00 {alpha} 200
-    set_text_font {font} Font.Subtitles
-    set_text_scale {width} 0.42 {height} 1.25
-    set_text_colour {rgb} 0xFF 0xD7 0x55 {alpha} 255
-    set_text_edge {size} 1 {rgb} 0 0 0 {alpha} 220
-    display_text_formatted {pos} 150.0 70.0 {format} "PIKO SCENES - Signal at Lunchtime"
-    set_text_scale {width} 0.30 {height} 0.95
-    DRAW_LINE(sel, 1, 100.0, "1  Big Ear Night")
-    DRAW_LINE(sel, 2, 120.0, "2  Scientists Talk")
-    DRAW_LINE(sel, 3, 140.0, "3  Scientist Close")
-    DRAW_LINE(sel, 4, 160.0, "4  Desert Storm")
-    DRAW_LINE(sel, 5, 180.0, "5  Plane Over Dish")
-    DRAW_LINE(sel, 6, 200.0, "6  Morning Arrival")
-    DRAW_LINE(sel, 7, 220.0, "7  Lunch Workers")
-    DRAW_LINE(sel, 8, 240.0, "8  Sweet Lunch")
-    DRAW_LINE(sel, 9, 260.0, "9  Detector Van")
-    DRAW_LINE(sel, 10, 280.0, "10 Night Signal Run")
-    DRAW_LINE(sel, 11, 300.0, "11 Kitchen Door")
-    DRAW_LINE(sel, 12, 320.0, "12 Ending Point")
-    DRAW_LINE(sel, 13, 340.0, "13 Scene Band Karo (saaf)")
-    set_text_colour {rgb} 0x90 0xD8 0xFF {alpha} 255
-    display_text_formatted {pos} 150.0 365.0 {format} "Up/Down chuno, Enter chalao, F6 band"
-end
-
-
-function DRAW_LINE(sel: int, num: int, y: float, label: string)
     if
-        sel == num
+        sel == 1
     then
-        set_text_colour {rgb} 0x90 0xFF 0x90 {alpha} 255
-        display_text_formatted {pos} 150.0 y {format} "> %s" {args} label
-    else
-        set_text_colour {rgb} 0xFF 0xFF 0xFF {alpha} 255
-        display_text_formatted {pos} 150.0 y {format} "  %s" {args} label
+        print_help_string {text} "~y~PIKO SCENES 1/13~n~~g~> 1 Big Ear Night~n~~w~Up/Down chuno, Enter chalao, F6 band"
+    end
+    if
+        sel == 2
+    then
+        print_help_string {text} "~y~PIKO SCENES 2/13~n~~g~> 2 Scientists Talk~n~~w~Up/Down chuno, Enter chalao, F6 band"
+    end
+    if
+        sel == 3
+    then
+        print_help_string {text} "~y~PIKO SCENES 3/13~n~~g~> 3 Scientist Close~n~~w~Up/Down chuno, Enter chalao, F6 band"
+    end
+    if
+        sel == 4
+    then
+        print_help_string {text} "~y~PIKO SCENES 4/13~n~~g~> 4 Desert Storm~n~~w~Up/Down chuno, Enter chalao, F6 band"
+    end
+    if
+        sel == 5
+    then
+        print_help_string {text} "~y~PIKO SCENES 5/13~n~~g~> 5 Plane Over Dish~n~~w~Up/Down chuno, Enter chalao, F6 band"
+    end
+    if
+        sel == 6
+    then
+        print_help_string {text} "~y~PIKO SCENES 6/13~n~~g~> 6 Morning Arrival~n~~w~Up/Down chuno, Enter chalao, F6 band"
+    end
+    if
+        sel == 7
+    then
+        print_help_string {text} "~y~PIKO SCENES 7/13~n~~g~> 7 Lunch Workers~n~~w~Up/Down chuno, Enter chalao, F6 band"
+    end
+    if
+        sel == 8
+    then
+        print_help_string {text} "~y~PIKO SCENES 8/13~n~~g~> 8 Sweet Lunch~n~~w~Up/Down chuno, Enter chalao, F6 band"
+    end
+    if
+        sel == 9
+    then
+        print_help_string {text} "~y~PIKO SCENES 9/13~n~~g~> 9 Detector Van~n~~w~Up/Down chuno, Enter chalao, F6 band"
+    end
+    if
+        sel == 10
+    then
+        print_help_string {text} "~y~PIKO SCENES 10/13~n~~g~> 10 Night Signal Run~n~~w~Up/Down chuno, Enter chalao, F6 band"
+    end
+    if
+        sel == 11
+    then
+        print_help_string {text} "~y~PIKO SCENES 11/13~n~~g~> 11 Kitchen Door~n~~w~Up/Down chuno, Enter chalao, F6 band"
+    end
+    if
+        sel == 12
+    then
+        print_help_string {text} "~y~PIKO SCENES 12/13~n~~g~> 12 Ending Point~n~~w~Up/Down chuno, Enter chalao, F6 band"
+    end
+    if
+        sel == 13
+    then
+        print_help_string {text} "~y~PIKO SCENES 13/13~n~~r~> 13 Scene Band Karo~n~~w~Up/Down chuno, Enter chalao, F6 band"
     end
 end
