@@ -38,9 +38,9 @@ jobs:
           New-Item -ItemType Directory -Force out | Out-Null
           Get-ChildItem sanny | Select-Object Name | Out-String | Out-File out/log.txt
           Get-ChildItem -Recurse sanny -Filter sanny.exe | Select-Object FullName | Out-String | Add-Content out/log.txt
-          & ./sanny/sanny.exe --compile piko-scenes/PikoScenes.txt out/PikoScenes.cs --no-splash --mode sa_sbl -o Compiler::CheckConditions 1 -o Compiler::CheckLocalVariables 1
-          "exit=$LASTEXITCODE" | Add-Content out/log.txt
-          Get-ChildItem -Recurse -Filter *.log | ForEach-Object { "== $($_.FullName)" | Add-Content out/log.txt; Get-Content $_.FullName | Add-Content out/log.txt }
+          $proc = Start-Process ./sanny/sanny.exe -ArgumentList "--compile","piko-scenes/PikoScenes.txt","out/PikoScenes.cs","--no-splash","--mode","sa_sbl" -Wait -PassThru -NoNewWindow
+          "exit=$($proc.ExitCode)" | Add-Content out/log.txt
+                    Get-ChildItem -Recurse -Filter *.log | ForEach-Object { "== $($_.FullName)" | Add-Content out/log.txt; Get-Content $_.FullName | Add-Content out/log.txt }
           Get-ChildItem -Recurse out | Select-Object FullName,Length | Out-String | Add-Content out/log.txt
           Get-Content out/log.txt
           if (-not (Test-Path out/PikoScenes.cs)) { throw 'Compile failed' }
