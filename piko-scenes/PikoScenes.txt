@@ -99,14 +99,14 @@ while true
                 if
                     sel == 13
                 then
-                    a1, a2, a3, a4, c1 = CLEANUP(a1, a2, a3, a4, c1)
+                    CLEANUP()
                     restore_camera_jumpcut
                     set_camera_behind_player
                     freeze_char_position $scplayer {state} false
                     print_help_string {text} "~r~Scene band. Sab saaf ho gaya."
                 else
-                    a1, a2, a3, a4, c1 = CLEANUP(a1, a2, a3, a4, c1)
-                    a1, a2, a3, a4, c1 = RUN_SCENE(sel, bx, by, bz)
+                    CLEANUP()
+                    RUN_SCENE(sel)
                 end
             end
         else
@@ -118,33 +118,37 @@ end
 terminate_this_script
 
 
-function CLEANUP(h1: int, h2: int, h3: int, h4: int, car: int): int, int, int, int, int
+function CLEANUP()
     if
-        h1 <> 0
+        a1 <> 0
     then
-        delete_char h1
+        delete_char a1
+        a1 = 0
     end
     if
-        h2 <> 0
+        a2 <> 0
     then
-        delete_char h2
+        delete_char a2
+        a2 = 0
     end
     if
-        h3 <> 0
+        a3 <> 0
     then
-        delete_char h3
+        delete_char a3
+        a3 = 0
     end
     if
-        h4 <> 0
+        a4 <> 0
     then
-        delete_char h4
+        delete_char a4
+        a4 = 0
     end
     if
-        car <> 0
+        c1 <> 0
     then
-        delete_car car
+        delete_car c1
+        c1 = 0
     end
-    return 0 0 0 0 0
 end
 
 
@@ -222,12 +226,7 @@ function SPAWN_CAR(model: int, x: float, y: float, z: float, heading: float): in
 end
 
 
-function RUN_SCENE(scene: int, bx: float, by: float, bz: float): int, int, int, int, int
-    int h1 = 0
-    int h2 = 0
-    int h3 = 0
-    int h4 = 0
-    int car = 0
+function RUN_SCENE(scene: int)
     float x = 0.0
     float y = 0.0
     float z = 0.0
@@ -269,15 +268,15 @@ function RUN_SCENE(scene: int, bx: float, by: float, bz: float): int, int, int, 
         force_weather_now {type} 0
         x = bx
         x += 14.0
-        h1 = SPAWN_SCI(x, by, bz, 270.0, 1)
+        a1 = SPAWN_SCI(x, by, bz, 270.0, 1)
         x = bx
         x += 16.0
         y = by
         y += 2.0
-        h2 = SPAWN_SCI(x, y, bz, 90.0, 2)
+        a2 = SPAWN_SCI(x, y, bz, 90.0, 2)
         y = by
         y -= 2.0
-        h3 = SPAWN_SCI(x, y, bz, 90.0, 3)
+        a3 = SPAWN_SCI(x, y, bz, 90.0, 3)
         x = bx
         x += 22.0
         z = bz
@@ -297,7 +296,7 @@ function RUN_SCENE(scene: int, bx: float, by: float, bz: float): int, int, int, 
         force_weather_now {type} 0
         x = bx
         x += 14.0
-        h1 = SPAWN_SCI(x, by, bz, 90.0, 3)
+        a1 = SPAWN_SCI(x, by, bz, 90.0, 3)
         x = bx
         x += 17.0
         z = bz
@@ -319,7 +318,7 @@ function RUN_SCENE(scene: int, bx: float, by: float, bz: float): int, int, int, 
         force_weather_now {type} 8
         x = bx
         x += 14.0
-        h1 = SPAWN_SCI(x, by, bz, 270.0, 1)
+        a1 = SPAWN_SCI(x, by, bz, 270.0, 1)
         x = bx
         x += 40.0
         y = by
@@ -339,10 +338,10 @@ function RUN_SCENE(scene: int, bx: float, by: float, bz: float): int, int, int, 
         force_weather_now {type} 0
         z = bz
         z += 45.0
-        car = SPAWN_CAR(511, bx, by, z, 90.0)
+        c1 = SPAWN_CAR(511, bx, by, z, 90.0)
         x = bx
         x += 14.0
-        h1 = SPAWN_SCI(x, by, bz, 270.0, 1)
+        a1 = SPAWN_SCI(x, by, bz, 270.0, 1)
         x = bx
         x += 30.0
         y = by
@@ -366,13 +365,13 @@ function RUN_SCENE(scene: int, bx: float, by: float, bz: float): int, int, int, 
         x += 20.0
         y = by
         y -= 8.0
-        car = SPAWN_CAR(426, x, y, bz, 270.0)
+        c1 = SPAWN_CAR(426, x, y, bz, 270.0)
         x = bx
         x += 16.0
-        h1 = SPAWN_SCI(x, by, bz, 90.0, 4)
+        a1 = SPAWN_SCI(x, by, bz, 90.0, 4)
         y = by
         y += 3.0
-        h2 = SPAWN_SCI(x, y, bz, 90.0, 4)
+        a2 = SPAWN_SCI(x, y, bz, 90.0, 4)
         x = bx
         x += 28.0
         y = by
@@ -394,13 +393,13 @@ function RUN_SCENE(scene: int, bx: float, by: float, bz: float): int, int, int, 
         force_weather_now {type} 0
         x = bx
         x += 14.0
-        h1 = SPAWN_SCI(x, by, bz, 90.0, 4)
+        a1 = SPAWN_SCI(x, by, bz, 90.0, 4)
         y = by
         y += 3.0
-        h2 = SPAWN_SCI(x, y, bz, 90.0, 1)
+        a2 = SPAWN_SCI(x, y, bz, 90.0, 1)
         y = by
         y -= 3.0
-        h3 = SPAWN_SCI(x, y, bz, 90.0, 2)
+        a3 = SPAWN_SCI(x, y, bz, 90.0, 2)
         x = bx
         x += 24.0
         z = bz
@@ -420,7 +419,7 @@ function RUN_SCENE(scene: int, bx: float, by: float, bz: float): int, int, int, 
         force_weather_now {type} 0
         x = bx
         x += 14.0
-        h1 = SPAWN_SWEET(x, by, bz, 90.0, 6)
+        a1 = SPAWN_SWEET(x, by, bz, 90.0, 6)
         x = bx
         x += 17.5
         z = bz
@@ -444,13 +443,13 @@ function RUN_SCENE(scene: int, bx: float, by: float, bz: float): int, int, int, 
         x += 20.0
         y = by
         y -= 6.0
-        car = SPAWN_CAR(482, x, y, bz, 270.0)
+        c1 = SPAWN_CAR(482, x, y, bz, 270.0)
         x = bx
         x += 16.0
-        h1 = SPAWN_SCI(x, by, bz, 90.0, 1)
+        a1 = SPAWN_SCI(x, by, bz, 90.0, 1)
         y = by
         y += 3.0
-        h2 = SPAWN_SCI(x, y, bz, 270.0, 3)
+        a2 = SPAWN_SCI(x, y, bz, 270.0, 3)
         x = bx
         x += 30.0
         y = by
@@ -472,10 +471,10 @@ function RUN_SCENE(scene: int, bx: float, by: float, bz: float): int, int, int, 
         force_weather_now {type} 0
         x = bx
         x += 14.0
-        h1 = SPAWN_SCI(x, by, bz, 90.0, 5)
+        a1 = SPAWN_SCI(x, by, bz, 90.0, 5)
         y = by
         y += 4.0
-        h2 = SPAWN_SCI(x, y, bz, 270.0, 1)
+        a2 = SPAWN_SCI(x, y, bz, 270.0, 1)
         x = bx
         x += 22.0
         z = bz
@@ -495,10 +494,10 @@ function RUN_SCENE(scene: int, bx: float, by: float, bz: float): int, int, int, 
         force_weather_now {type} 0
         x = bx
         x += 14.0
-        h1 = SPAWN_SCI(x, by, bz, 90.0, 5)
+        a1 = SPAWN_SCI(x, by, bz, 90.0, 5)
         y = by
         y += 3.0
-        h2 = SPAWN_SWEET(x, y, bz, 270.0, 1)
+        a2 = SPAWN_SWEET(x, y, bz, 270.0, 1)
         x = bx
         x += 20.0
         z = bz
@@ -518,13 +517,13 @@ function RUN_SCENE(scene: int, bx: float, by: float, bz: float): int, int, int, 
         force_weather_now {type} 0
         x = bx
         x += 14.0
-        h1 = SPAWN_SWEET(x, by, bz, 90.0, 1)
+        a1 = SPAWN_SWEET(x, by, bz, 90.0, 1)
         y = by
         y += 3.0
-        h2 = SPAWN_SCI(x, y, bz, 270.0, 1)
+        a2 = SPAWN_SCI(x, y, bz, 270.0, 1)
         y = by
         y -= 3.0
-        h3 = SPAWN_SCI(x, y, bz, 270.0, 2)
+        a3 = SPAWN_SCI(x, y, bz, 270.0, 2)
         x = bx
         x += 24.0
         z = bz
@@ -536,7 +535,6 @@ function RUN_SCENE(scene: int, bx: float, by: float, bz: float): int, int, int, 
         print_help_string {text} "~g~Scene 12: Ending Point~n~~w~Sweet aur scientists, dish peeche"
     end
 
-    return h1 h2 h3 h4 car
 end
 
 
