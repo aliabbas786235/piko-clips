@@ -41,3 +41,11 @@ jobs:
         with:
           name: piko-scenes
           path: out/PikoScenes.cs
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: piko-scenes-log
+          path: |
+            sanny/compile.log
+            out/
