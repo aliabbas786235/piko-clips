@@ -1,0 +1,243 @@
+// Piko Camera - Ali ka apna filming camera mod
+// GTA San Andreas 1.0, CLEO 4.4+
+// F7 = camera on/off, W/A/S/D move, Arrow keys look,
+// Space up, Ctrl down, Shift fast, F8 lock, F9 HUD on/off
+
+{$CLEO .cs}
+
+script_name {name} 'pikocam'
+
+wait {time} 2000
+
+int camOn = false
+int locked = false
+int hudOn = true
+int latch7 = false
+int latch8 = false
+int latch9 = false
+float camX = 0.0
+float camY = 0.0
+float camZ = 0.0
+float yaw = 0.0
+float pitch = 0.0
+float speed = 0.08
+float fwdX = 0.0
+float fwdY = 0.0
+float rightX = 0.0
+float rightY = 0.0
+float tmp = 0.0
+float pointX = 0.0
+float pointY = 0.0
+float pointZ = 0.0
+float cosPitch = 0.0
+float sinPitch = 0.0
+
+while true
+    wait {time} 0
+
+    if
+        is_key_pressed {keyCode} KeyCode.F7
+    then
+        if
+            latch7 == false
+        then
+            latch7 = true
+            if
+                camOn == false
+            then
+                camX, camY, camZ = get_active_camera_coordinates
+                pointX, pointY, pointZ = get_active_camera_point_at
+                tmp = pointX
+                tmp -= camX
+                pointY -= camY
+                yaw = get_heading_from_vector_2d {x} tmp {y} pointY
+                pitch = 0.0
+                camOn = true
+                locked = false
+                freeze_char_position $scplayer {state} true
+                print_help_string {text} "~g~Piko Camera ON~n~~w~W/A/S/D move, Arrows look, Space/Ctrl up-down~n~Shift fast, F8 lock, F7 off"
+            else
+                camOn = false
+                locked = false
+                freeze_char_position $scplayer {state} false
+                restore_camera_jumpcut
+                set_camera_behind_player
+                print_help_string {text} "~r~Piko Camera OFF"
+            end
+        end
+    else
+        latch7 = false
+    end
+
+    if
+        is_key_pressed {keyCode} KeyCode.F9
+    then
+        if
+            latch9 == false
+        then
+            latch9 = true
+            if
+                hudOn == true
+            then
+                hudOn = false
+                display_hud {state} false
+                display_radar {state} false
+            else
+                hudOn = true
+                display_hud {state} true
+                display_radar {state} true
+            end
+        end
+    else
+        latch9 = false
+    end
+
+    if
+        camOn == true
+    then
+        if
+            is_key_pressed {keyCode} KeyCode.F8
+        then
+            if
+                latch8 == false
+            then
+                latch8 = true
+                if
+                    locked == false
+                then
+                    locked = true
+                    freeze_char_position $scplayer {state} false
+                    print_help_string {text} "~y~Camera LOCKED~n~~w~Ab CJ ko chalao, camera yahin rahega. F8 dobara = unlock"
+                else
+                    locked = false
+                    freeze_char_position $scplayer {state} true
+                    print_help_string {text} "~g~Camera UNLOCKED~n~~w~W/A/S/D se camera hilao"
+                end
+            end
+        else
+            latch8 = false
+        end
+
+        if
+            locked == false
+        then
+            speed = 0.08
+            if
+                is_key_pressed {keyCode} KeyCode.Shift
+            then
+                speed = 0.35
+            end
+
+            if
+                is_key_pressed {keyCode} KeyCode.Left
+            then
+                yaw += 1.5
+            end
+            if
+                is_key_pressed {keyCode} KeyCode.Right
+            then
+                yaw -= 1.5
+            end
+            if
+                is_key_pressed {keyCode} KeyCode.Up
+            then
+                pitch += 1.2
+            end
+            if
+                is_key_pressed {keyCode} KeyCode.Down
+            then
+                pitch -= 1.2
+            end
+            if
+                pitch > 80.0
+            then
+                pitch = 80.0
+            end
+            if
+                pitch < -80.0
+            then
+                pitch = -80.0
+            end
+
+            fwdX = sin yaw
+            fwdY = cos yaw
+            rightX = fwdY
+            rightY = fwdX
+            rightY *= -1.0
+
+            if
+                is_key_pressed {keyCode} KeyCode.W
+            then
+                tmp = fwdX
+                tmp *= speed
+                camX += tmp
+                tmp = fwdY
+                tmp *= speed
+                camY += tmp
+            end
+            if
+                is_key_pressed {keyCode} KeyCode.S
+            then
+                tmp = fwdX
+                tmp *= speed
+                camX -= tmp
+                tmp = fwdY
+                tmp *= speed
+                camY -= tmp
+            end
+            if
+                is_key_pressed {keyCode} KeyCode.A
+            then
+                tmp = rightX
+                tmp *= speed
+                camX -= tmp
+                tmp = rightY
+                tmp *= speed
+                camY -= tmp
+            end
+            if
+                is_key_pressed {keyCode} KeyCode.D
+            then
+                tmp = rightX
+                tmp *= speed
+                camX += tmp
+                tmp = rightY
+                tmp *= speed
+                camY += tmp
+            end
+            if
+                is_key_pressed {keyCode} KeyCode.Space
+            then
+                camZ += speed
+            end
+            if or
+                is_key_pressed {keyCode} KeyCode.LeftControl
+                is_key_pressed {keyCode} KeyCode.RightControl
+            then
+                camZ -= speed
+            end
+        end
+
+        fwdX = sin yaw
+        fwdY = cos yaw
+        cosPitch = cos pitch
+        sinPitch = sin pitch
+        pointX = fwdX
+        pointX *= cosPitch
+        pointX *= 10.0
+        pointX += camX
+        pointY = fwdY
+        pointY *= cosPitch
+        pointY *= 10.0
+        pointY += camY
+        pointZ = sinPitch
+        pointZ *= 10.0
+        pointZ += camZ
+
+        request_collision {pos} camX camY
+        set_fixed_camera_position {xyz} camX camY camZ {ypr} 0.0 0.0 0.0
+        point_camera_at_point {xyz} pointX pointY pointZ {switchStyle} SwitchType.JumpCut
+    end
+end
+
+terminate_this_script
