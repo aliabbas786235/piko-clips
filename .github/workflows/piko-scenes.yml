@@ -7,6 +7,9 @@ on:
       - "piko-scenes/**"
       - ".github/workflows/piko-scenes.yml"
 
+permissions:
+  contents: write
+
 jobs:
   compile:
     runs-on: windows-latest
@@ -49,3 +52,14 @@ jobs:
           path: |
             sanny/compile.log
             out/
+
+      - name: Commit log
+        if: always()
+        shell: pwsh
+        run: |
+          git config user.name "Nova"
+          git config user.email "nova@piko.clips"
+          Copy-Item out/log.txt piko-scenes/compile-log.txt -Force -ErrorAction SilentlyContinue
+          git add piko-scenes/compile-log.txt
+          git commit -m "Piko Scenes compile log" || Write-Host "nothing"
+          git push
