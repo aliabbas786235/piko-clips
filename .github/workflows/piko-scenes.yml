@@ -34,11 +34,14 @@ jobs:
       - name: Compile PikoScenes
         shell: pwsh
         run: |
+          $ErrorActionPreference = 'Continue'
           New-Item -ItemType Directory -Force out | Out-Null
-          & ./sanny/sanny.exe --compile "$PWD/piko-scenes/PikoScenes.txt" "$PWD/out/PikoScenes.cs" --no-splash --mode sa_sbl -o Compiler::CheckConditions 1 -o Compiler::CheckLocalVariables 1 *> out/log.txt; Get-Content out/log.txt; Get-ChildItem -Recurse -Filter *.log | ForEach-Object { Write-Host $_.FullName; Get-Content $_.FullName }
-          if (Test-Path sanny/compile.log) { Get-Content sanny/compile.log }
-          if (-not (Test-Path out/PikoScenes.cs)) { Write-Host 'NO CS' }
-          Get-Item out/PikoScenes.cs | Select-Object Name, Length
+          & ./sanny/sanny.exe --compile "$PWD/piko-scenes/PikoScenes.txt" "$PWD/out/PikoScenes.cs" --no-splash --mode sa_sbl -o Compiler::CheckConditions 1 -o Compiler::CheckLocalVariables 1 *> out/log.txt
+          "exit=$LASTEXITCODE" | Add-Content out/log.txt
+          Get-ChildItem -Recurse -Filter *.log | ForEach-Object { "== $($_.FullName)" | Add-Content out/log.txt; Get-Content $_.FullName | Add-Content out/log.txt }
+          Get-ChildItem -Recurse out | Select-Object FullName,Length | Out-String | Add-Content out/log.txt
+          Get-Content out/log.txt
+          if (-not (Test-Path out/PikoScenes.cs)) { throw 'Compile failed' }
 
       - uses: actions/upload-artifact@v4
         with:
