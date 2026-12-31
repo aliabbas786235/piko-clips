@@ -39,7 +39,7 @@ const Ash: React.FC<{f: number; k: number}> = ({f,k}) => k <= 0 ? null : <>{Arra
   return <mesh key={i} position={[x,y,z]}><sphereGeometry args={[0.045 + (i%3)*0.02,6,6]} /><meshBasicMaterial color="#ffb36b" transparent opacity={0.85*k} toneMapped={false} /></mesh>;
 })}</>;
 export const SetBefore: React.FC<P> = ({f, st, tod}) => {
-  const fx = st.fx, ballY = 5.25 - fx.ball * 1.7;
+  const fx = st.fx, ballY = 4.95 - fx.ball * 1.55;
   return (<>
     <Town tod={tod} />
     {/* Times tower */}
