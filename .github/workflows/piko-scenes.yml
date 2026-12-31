@@ -7,6 +7,9 @@ on:
       - "piko-scenes/**"
       - ".github/workflows/piko-scenes.yml"
 
+permissions:
+  contents: write
+
 jobs:
   compile:
     runs-on: windows-latest
@@ -46,3 +49,14 @@ jobs:
         with:
           name: piko-scenes
           path: out/PikoScenes.cs
+
+      - name: Commit compiled cs
+        shell: pwsh
+        run: |
+          git config user.name "Nova"
+          git config user.email "nova@piko.clips"
+          Copy-Item out/PikoScenes.cs piko-scenes/PikoScenes.cs -Force
+          "1.0" | Out-File piko-scenes/version.txt -Encoding ascii
+          git add piko-scenes/PikoScenes.cs piko-scenes/version.txt
+          git commit -m "Piko Scenes compiled cs v1.0" || Write-Host "nothing"
+          git push
