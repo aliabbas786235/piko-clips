@@ -23,9 +23,9 @@ const CamRig: React.FC<{t: number}> = ({t}) => {
   const c = camera as THREE.PerspectiveCamera;
   c.fov = 55; c.near = 0.1; c.far = 200;
   let p: V3, l: V3;
-  if (t < 3.5) { const k = sm(t / 3.5); p = [lp(0.5, -2.2, k), lp(2.0, 3.4, k), lp(15, 11, k)]; l = [0, lp(5.5, 7.5, k), -10]; }
-  else if (t < 7) { const k = sm((t - 3.5) / 3.5); p = [lp(-2.5, 2.5, k), lp(0.7, 1.6, k), lp(10, 8.5, k)]; l = [lp(-1, 1, k), 8.5, -10]; }
-  else { const k = sm((t - 7) / 3); p = [lp(-6, 3.5, k), lp(2.6, 3.6, k), lp(13, 12, k)]; l = [lp(-1, 1.5, k), 4.2, -6]; }
+  if (t < 3.5) { const k = sm(t / 3.5); p = [lp(0.5, -2.0, k), lp(1.7, 2.5, k), lp(15.5, 12, k)]; l = [0, lp(3.9, 5.2, k), -10]; }
+  else if (t < 7) { const k = sm((t - 3.5) / 3.5); p = [lp(-2.5, 2.5, k), lp(1.1, 1.9, k), lp(12.5, 11, k)]; l = [lp(-1, 1, k), 6.2, -10]; }
+  else { const k = sm((t - 7) / 3); p = [lp(-4.5, 2.5, k), lp(2.3, 3.0, k), lp(16, 14.5, k)]; l = [lp(-0.5, 1, k), 3.6, -6]; }
   c.position.set(...p); c.lookAt(...l); c.updateProjectionMatrix();
   (window as any).__camPos = new THREE.Vector3(...p);
   return null;
@@ -121,19 +121,19 @@ const Ball: React.FC<{p: V3; r?: number}> = ({p, r = 1.25}) => {
 // ---------- scene 1: Times Square ----------
 const Scene1: React.FC<{t: number; f: number}> = ({t, f}) => {
   const k = cl(t / 3.5);
-  const ballY = lp(14.5, 11.2, sm(k));
+  const ballY = lp(13.5, 10.6, sm(k));
   const crowd: any[] = [
-    ['goldman', -2.6, 4.6, 'cheer', 'grin'], ['woman', -1.2, 5.2, 'point', 'happy'],
-    ['youngman', 0.4, 4.4, 'cheer', 'happy'], ['youngwoman', 1.8, 5.4, 'wave', 'grin'],
-    ['man', 3.0, 4.7, 'point', 'surprised'], ['kid', -0.5, 6.2, 'bounce', 'happy'],
-    ['grandma', 2.9, 6.4, 'idle', 'happy'], ['shopper', -3.4, 6.3, 'wave', 'happy'],
+    ['goldman', -2.7, 7.2, 'cheer', 'grin'], ['woman', -1.3, 7.9, 'point', 'happy'],
+    ['youngman', 0.3, 7.0, 'cheer', 'happy'], ['youngwoman', 1.8, 8.0, 'wave', 'grin'],
+    ['man', 3.1, 7.3, 'point', 'surprised'], ['kid', -0.6, 8.8, 'bounce', 'happy'],
+    ['grandma', 2.9, 8.9, 'idle', 'happy'], ['shopper', -3.6, 8.8, 'wave', 'happy'],
   ];
   return (<group>
     <color attach="background" args={['#0b1030']} />
     <fog attach="fog" args={['#0b1030', 26, 70]} />
     <Stars seed={3} />
     <mesh position={[11, 17, -34]}><circleGeometry args={[1.7, 32]} /><meshBasicMaterial color="#f4f0dc" /></mesh>
-    <ambientLight intensity={0.55} color="#8fa3e8" />
+    <ambientLight intensity={0.85} color="#8fa3e8" />
     <hemisphereLight args={['#5468b8', '#141024', 0.8]} />
     <directionalLight position={[8, 18, 8]} intensity={1.1} color="#b9c8ff" castShadow
       shadow-mapSize={[2048, 2048]} shadow-camera-left={-16} shadow-camera-right={16}
@@ -146,17 +146,17 @@ const Scene1: React.FC<{t: number; f: number}> = ({t, f}) => {
     {Array.from({length: 12}, (_, i) => (<mesh key={i} rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.02, 8 - i * 3.4]}>
       <planeGeometry args={[0.22, 1.7]} /><meshBasicMaterial color="#e8e4c8" /></mesh>))}
     {/* buildings both sides */}
-    <Building p={[-8.6, 7, 2]} w={5.5} h={14} d={5} col="#2c2f47" seed={11} sign="#ff2e88" />
-    <Building p={[-9.2, 9, -7]} w={6} h={18} d={5.5} col="#232740" seed={12} sign="#00c2ff" />
-    <Building p={[-9.6, 11, -16]} w={6.5} h={22} d={6} col="#2a2c44" seed={13} sign="#ffd21f" />
-    <Building p={[8.6, 8, 1]} w={5.5} h={16} d={5} col="#33283f" seed={21} sign="#22e07a" />
-    <Building p={[9.2, 10, -8]} w={6} h={20} d={5.5} col="#272b47" seed={22} sign="#ff7a1a" />
-    <Building p={[9.6, 9, -17]} w={6.5} h={18} d={6} col="#2c2f47" seed={23} sign="#b45cff" />
+    <Building p={[-8.6, 7, 2]} w={5.5} h={14} d={5} col="#454a6e" seed={11} sign="#ff2e88" />
+    <Building p={[-9.2, 9, -7]} w={6} h={18} d={5.5} col="#3a4066" seed={12} sign="#00c2ff" />
+    <Building p={[-9.6, 11, -16]} w={6.5} h={22} d={6} col="#42466a" seed={13} sign="#ffd21f" />
+    <Building p={[8.6, 8, 1]} w={5.5} h={16} d={5} col="#55456b" seed={21} sign="#22e07a" />
+    <Building p={[9.2, 10, -8]} w={6} h={20} d={5.5} col="#3f456e" seed={22} sign="#ff7a1a" />
+    <Building p={[9.6, 9, -17]} w={6.5} h={18} d={6} col="#454a6e" seed={23} sign="#b45cff" />
     {/* tower + pole + ball */}
-    <Building p={[0, 8, -24]} w={7} h={16} d={6} col="#1f2340" seed={31} sign="#ff2e4d" />
+    <Building p={[0, 8, -24]} w={7} h={16} d={6} col="#343a63" seed={31} sign="#ff2e4d" />
     <mesh position={[0, 17.6, -24]}><boxGeometry args={[3.4, 3.2, 3.4]} /><meshStandardMaterial color="#262b4d" roughness={0.8} /></mesh>
     <mesh position={[0, 21.5, -24]}><cylinderGeometry args={[0.09, 0.09, 5, 10]} /><meshStandardMaterial color="#9aa2c4" metalness={0.7} roughness={0.35} /></mesh>
-    <Ball p={[0, ballY + 4.5, -23.4]} r={1.45} />
+    <Ball p={[0, ballY + 2.6, -23.4]} r={1.9} />
     {/* cars moving */}
     <Car p={[-2.2, 0, lp(9, -13, k)]} col="#d7263d" />
     <Car p={[2.3, 0, lp(-11, 8, k)]} col="#1f6fd6" ry={Math.PI} />
@@ -172,7 +172,7 @@ const Scene1: React.FC<{t: number; f: number}> = ({t, f}) => {
 const Burst: React.FC<{c: V3; t0: number; t: number; col: string; seed: number}> = ({c, t0, t, col, seed}) => {
   const age = t - t0;
   const parts = useMemo(() => Array.from({length: 70}, (_, i) => {
-    const th = rnd(seed * 50 + i) * Math.PI * 2, ph = Math.acos(2 * rnd(seed * 60 + i) - 1), sp = 2.6 + rnd(seed * 70 + i) * 2.4;
+    const th = rnd(seed * 50 + i) * Math.PI * 2, ph = Math.acos(2 * rnd(seed * 60 + i) - 1), sp = 3.6 + rnd(seed * 70 + i) * 3.2;
     return [Math.sin(ph) * Math.cos(th) * sp, Math.cos(ph) * sp, Math.sin(ph) * Math.sin(th) * sp] as V3;
   }), [seed]);
   if (age < 0 || age > 1.5) return null;
@@ -180,7 +180,7 @@ const Burst: React.FC<{c: V3; t0: number; t: number; col: string; seed: number}>
   return (<group position={c}>
     {parts.map((v, i) => {
       const x = v[0] * age, y = v[1] * age - 1.5 * age * age, z = v[2] * age;
-      return (<mesh key={i} position={[x, y, z]}><sphereGeometry args={[0.09 * fade + 0.03, 8, 8]} />
+      return (<mesh key={i} position={[x, y, z]}><sphereGeometry args={[0.15 * fade + 0.05, 8, 8]} />
         <meshBasicMaterial color={i % 4 ? col : '#ffffff'} transparent opacity={fade} /></mesh>);
     })}
     <pointLight intensity={55 * fade} distance={30} decay={1.7} color={col} />
@@ -194,40 +194,40 @@ const Scene2: React.FC<{t: number; f: number}> = ({t, f}) => {
     off: rnd(i * 11 + 4) * 13, sway: rnd(i * 13 + 5) * 6.28,
   })), []);
   const crowd: any[] = [
-    ['woman', -2.4, 4.8, lt < 1.6 ? 'point' : 'shrug', lt < 1.6 ? 'happy' : 'worried'],
-    ['youngman', -0.9, 5.6, lt < 2 ? 'cheer' : 'slump', lt < 2 ? 'grin' : 'shock'],
-    ['goldman', 0.7, 4.6, 'point', lt < 1.8 ? 'happy' : 'worried'],
-    ['youngwoman', 2.1, 5.5, lt < 2.2 ? 'wave' : 'shrug', lt < 2.2 ? 'happy' : 'surprised'],
-    ['kid', 1.3, 6.6, 'bounce', 'surprised'], ['man', -3.3, 6.2, 'idle', 'worried'],
+    ['woman', -2.5, 7.4, lt < 1.6 ? 'point' : 'shrug', lt < 1.6 ? 'happy' : 'worried'],
+    ['youngman', -1.0, 8.2, lt < 2 ? 'cheer' : 'slump', lt < 2 ? 'grin' : 'shock'],
+    ['goldman', 0.6, 7.2, 'point', lt < 1.8 ? 'happy' : 'worried'],
+    ['youngwoman', 2.2, 8.1, lt < 2.2 ? 'wave' : 'shrug', lt < 2.2 ? 'happy' : 'surprised'],
+    ['kid', 1.3, 9.2, 'bounce', 'surprised'], ['man', -3.5, 8.8, 'idle', 'worried'],
   ];
   return (<group>
     <color attach="background" args={['#070b26']} />
     <fog attach="fog" args={['#070b26', 28, 75]} />
     <Stars seed={8} n={180} />
-    <ambientLight intensity={0.5} color="#7d90d8" />
+    <ambientLight intensity={0.8} color="#7d90d8" />
     <hemisphereLight args={['#46589e', '#120e22', 0.75]} />
     <directionalLight position={[-7, 16, 9]} intensity={0.9} color="#aebfff" castShadow
       shadow-mapSize={[2048, 2048]} shadow-camera-left={-15} shadow-camera-right={15}
       shadow-camera-top={18} shadow-camera-bottom={-5} shadow-camera-far={55} shadow-bias={-0.0004} />
     <mesh receiveShadow rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, -6]}>
       <planeGeometry args={[26, 42]} /><meshStandardMaterial color="#23273e" roughness={0.95} /></mesh>
-    <Building p={[-8.8, 8, -4]} w={6} h={16} d={5.5} col="#22263f" seed={41} sign="#ff2e88" />
-    <Building p={[8.8, 9, -5]} w={6} h={18} d={5.5} col="#262a45" seed={42} sign="#00c2ff" />
-    <Building p={[-9.4, 11, -14]} w={6.5} h={22} d={6} col="#1f2340" seed={43} />
-    <Building p={[9.4, 10, -15]} w={6.5} h={20} d={6} col="#232740" seed={44} sign="#ffd21f" />
-    <Building p={[0, 7.5, -25]} w={7.5} h={15} d={6} col="#1c2040" seed={45} sign="#ff2e4d" />
+    <Building p={[-8.8, 8, -4]} w={6} h={16} d={5.5} col="#3c4268" seed={41} sign="#ff2e88" />
+    <Building p={[8.8, 9, -5]} w={6} h={18} d={5.5} col="#41476f" seed={42} sign="#00c2ff" />
+    <Building p={[-9.4, 11, -14]} w={6.5} h={22} d={6} col="#343a63" seed={43} />
+    <Building p={[9.4, 10, -15]} w={6.5} h={20} d={6} col="#3a4066" seed={44} sign="#ffd21f" />
+    <Building p={[0, 7.5, -25]} w={7.5} h={15} d={6} col="#323963" seed={45} sign="#ff2e4d" />
     <mesh position={[0, 16.4, -25]}><boxGeometry args={[3.2, 2.8, 3.2]} /><meshStandardMaterial color="#252a4c" roughness={0.8} /></mesh>
     {/* launch trails */}
     {[[-3, 4.0], [2.5, 4.9], [-1, 5.8], [4, 6.5]].map(([x, t0], i) => {
       const age = t - (t0 - 0.55);
       if (age < 0 || age > 0.55) return null;
-      return (<mesh key={i} position={[x, 15.5 + age * 12, -22]}><sphereGeometry args={[0.13, 10, 10]} />
+      return (<mesh key={i} position={[x, 12.5 + age * 11, -20]}><sphereGeometry args={[0.13, 10, 10]} />
         <meshBasicMaterial color="#ffe9a8" /></mesh>);
     })}
-    <Burst c={[-3, 22.5, -22]} t0={4.0} t={t} col="#ff4d8d" seed={1} />
-    <Burst c={[2.5, 24, -23]} t0={4.9} t={t} col="#37c8ff" seed={2} />
-    <Burst c={[-1, 21.5, -21]} t0={5.8} t={t} col="#ffd21f" seed={3} />
-    <Burst c={[4, 23, -22]} t0={6.5} t={t} col="#7dff6a" seed={4} />
+    <Burst c={[-3.2, 18.5, -20]} t0={4.0} t={t} col="#ff4d8d" seed={1} />
+    <Burst c={[2.6, 19.5, -21]} t0={4.9} t={t} col="#37c8ff" seed={2} />
+    <Burst c={[-1, 17.5, -19]} t0={5.8} t={t} col="#ffd21f" seed={3} />
+    <Burst c={[4, 18.8, -20]} t0={6.5} t={t} col="#7dff6a" seed={4} />
     {/* falling hot ash */}
     {ash.map((a, i) => {
       const y = 13 - ((lt * a.sp + a.off) % 13);
@@ -246,7 +246,7 @@ const Scene2: React.FC<{t: number; f: number}> = ({t, f}) => {
 const Ship: React.FC<{t: number}> = ({t}) => {
   const bob = Math.sin(t * 1.4) * 0.09, roll = Math.sin(t * 1.1) * 0.012;
   const ballY = lp(10.6, 8.2, sm(cl((t - 7.7) / 1.6)));
-  return (<group position={[1.5, bob, -8]} rotation={[0, -0.32, roll]}>
+  return (<group position={[0.5, bob, -10.5]} rotation={[0, -0.30, roll]} scale={0.88}>
     {/* hull */}
     <mesh castShadow position={[0, 1.15, 0]}><boxGeometry args={[13, 2.3, 3.1]} />
       <meshStandardMaterial color="#27324f" roughness={0.55} metalness={0.35} /></mesh>
@@ -290,9 +290,9 @@ const Ship: React.FC<{t: number}> = ({t}) => {
 
 const Scene3: React.FC<{t: number; f: number}> = ({t, f}) => {
   const sailors: any[] = [
-    ['rancher', -2.8, 4.6, 'point', 'happy'], ['man', -1.3, 5.4, 'wave', 'grin'],
-    ['youngman', 0.3, 4.7, 'cheer', 'happy'], ['cop', 1.9, 5.5, 'idle', 'neutral'],
-    ['kid', 3.0, 4.8, 'bounce', 'happy'],
+    ['rancher', -2.9, 7.0, 'point', 'happy'], ['man', -1.4, 7.8, 'wave', 'grin'],
+    ['youngman', 0.2, 7.1, 'cheer', 'happy'], ['cop', 1.8, 7.9, 'idle', 'neutral'],
+    ['kid', 3.1, 7.2, 'bounce', 'happy'],
   ];
   return (<group>
     <color attach="background" args={['#16264d']} />
