@@ -90,7 +90,7 @@ while true
         end
 
         if
-            is_key_pressed {keyCode} KeyCode.Enter
+            is_key_pressed {keyCode} KeyCode.Return
         then
             if
                 latchEnter == false
