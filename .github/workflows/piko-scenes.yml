@@ -7,9 +7,6 @@ on:
       - "piko-scenes/**"
       - ".github/workflows/piko-scenes.yml"
 
-permissions:
-  contents: write
-
 jobs:
   compile:
     runs-on: windows-latest
@@ -34,37 +31,13 @@ jobs:
       - name: Compile PikoScenes
         shell: pwsh
         run: |
-          $ErrorActionPreference = 'Continue'
           New-Item -ItemType Directory -Force out | Out-Null
-          Get-ChildItem sanny | Select-Object Name | Out-String | Out-File out/log.txt
-          Get-ChildItem -Recurse sanny -Filter sanny.exe | Select-Object FullName | Out-String | Add-Content out/log.txt
-          $proc = Start-Process ./sanny/sanny.exe -ArgumentList "--compile","piko-scenes/PikoScenes.txt","out/PikoScenes.cs","--no-splash","--mode","sa_sbl" -Wait -PassThru -NoNewWindow
-          "exit=$($proc.ExitCode)" | Add-Content out/log.txt
-                    Get-ChildItem -Recurse -Filter *.log | ForEach-Object { "== $($_.FullName)" | Add-Content out/log.txt; Get-Content $_.FullName | Add-Content out/log.txt }
-          Get-ChildItem -Recurse out | Select-Object FullName,Length | Out-String | Add-Content out/log.txt
-          Get-Content out/log.txt
-          if (-not (Test-Path out/PikoScenes.cs)) { throw 'Compile failed' }
+          & ./sanny/sanny.exe --compile piko-scenes/PikoScenes.txt out/PikoScenes.cs --no-splash --mode sa_sbl -o Compiler::CheckConditions 1 -o Compiler::CheckLocalVariables 1
+          if (Test-Path sanny/compile.log) { Get-Content sanny/compile.log }
+          if (-not (Test-Path out/PikoScenes.cs)) { throw "Compile failed, no .cs produced" }
+          Get-Item out/PikoScenes.cs | Select-Object Name, Length
 
       - uses: actions/upload-artifact@v4
         with:
           name: piko-scenes
           path: out/PikoScenes.cs
-
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: piko-scenes-log
-          path: |
-            sanny/compile.log
-            out/
-
-      - name: Commit log
-        if: always()
-        shell: pwsh
-        run: |
-          git config user.name "Nova"
-          git config user.email "nova@piko.clips"
-          Copy-Item out/log.txt piko-scenes/compile-log.txt -Force -ErrorAction SilentlyContinue
-          git add piko-scenes/compile-log.txt
-          git commit -m "Piko Scenes compile log" || Write-Host "nothing"
-          git push
