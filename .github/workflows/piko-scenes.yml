@@ -36,7 +36,7 @@ jobs:
         run: |
           $ErrorActionPreference = 'Continue'
           New-Item -ItemType Directory -Force out | Out-Null
-          & ./sanny/sanny.exe --compile "$PWD/piko-camera/PikoCamera.txt" "$PWD/out/PikoScenes.cs" --no-splash --mode sa_sbl -o Compiler::CheckConditions 1 -o Compiler::CheckLocalVariables 1 *> out/log.txt
+          & ./sanny/sanny.exe --compile piko-scenes/PikoScenes.txt out/PikoScenes.cs --no-splash --mode sa_sbl -o Compiler::CheckConditions 1 -o Compiler::CheckLocalVariables 1 *> out/log.txt
           "exit=$LASTEXITCODE" | Add-Content out/log.txt
           Get-ChildItem -Recurse -Filter *.log | ForEach-Object { "== $($_.FullName)" | Add-Content out/log.txt; Get-Content $_.FullName | Add-Content out/log.txt }
           Get-ChildItem -Recurse out | Select-Object FullName,Length | Out-String | Add-Content out/log.txt
