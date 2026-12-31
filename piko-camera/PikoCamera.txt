@@ -1,6 +1,6 @@
 // Piko Camera - Ali ka apna filming camera mod
 // GTA San Andreas 1.0, CLEO 4.4+
-// F7 = camera on/off, W/A/S/D move, Arrow keys look,
+// F7 = camera on/off, W/A/S/D move, Mouse/Arrow keys look,
 // Space up, Ctrl down, Shift fast, F8 lock, F9 HUD on/off
 
 {$CLEO .cs}
@@ -31,6 +31,8 @@ float pointY = 0.0
 float pointZ = 0.0
 float cosPitch = 0.0
 float sinPitch = 0.0
+float mouseX = 0.0
+float mouseY = 0.0
 
 while true
     wait {time} 0
@@ -55,7 +57,7 @@ while true
                 camOn = true
                 locked = false
                 freeze_char_position $scplayer {state} true
-                print_help_string {text} "~g~Piko Camera ON~n~~w~W/A/S/D move, Arrows look, Space/Ctrl up-down~n~Shift fast, F8 lock, F7 off"
+                print_help_string {text} "~g~Piko Camera ON~n~~w~W/A/S/D move, Mouse look, Space/Ctrl up-down~n~Shift fast, F8 lock, F7 off"
             else
                 camOn = false
                 locked = false
@@ -127,6 +129,36 @@ while true
             then
                 speed = 0.35
             end
+
+
+            // Mouse look (classic opcode 0A4A)
+            mouseX, mouseY = get_pc_mouse_movement
+            if
+                mouseX > 40.0
+            then
+                mouseX = 40.0
+            end
+            if
+                mouseX < -40.0
+            then
+                mouseX = -40.0
+            end
+            if
+                mouseY > 40.0
+            then
+                mouseY = 40.0
+            end
+            if
+                mouseY < -40.0
+            then
+                mouseY = -40.0
+            end
+            tmp = mouseX
+            tmp *= 0.12
+            yaw -= tmp
+            tmp = mouseY
+            tmp *= 0.12
+            pitch -= tmp
 
             if
                 is_key_pressed {keyCode} KeyCode.Left
