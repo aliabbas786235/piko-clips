@@ -1,0 +1,51 @@
+name: Render Piko Clips 10s Sample
+on:
+  workflow_dispatch:
+jobs:
+  render:
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0, 1, 2]
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-audit --no-fund || npm install --no-audit --no-fund
+      - name: Render sample scene range
+        run: |
+          mkdir -p parts
+          START=$(( ${{ matrix.part }} * 100 ))
+          END=$(( START + 99 ))
+          echo "sample frames $START-$END"
+          VIDEO=03_newyear_en npx remotion render src/index.ts Sample parts/sample-${{ matrix.part }}.mp4 --frames=$START-$END --codec=h264 --concurrency=2 --gl=swangle
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sample-parts-${{ matrix.part }}
+          path: parts/*.mp4
+          retention-days: 3
+  merge:
+    needs: render
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: allparts
+          merge-multiple: true
+      - name: Merge sample parts
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          mkdir -p final
+          for i in 0 1 2; do echo "file 'allparts/sample-$i.mp4'"; done > list.txt
+          ffmpeg -y -f concat -safe 0 -i list.txt -c copy final/sample-10s.mp4
+          ffprobe -v error -show_entries format=duration,size -show_entries stream=width,height,r_frame_rate -of default=noprint_wrappers=1 final/sample-10s.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sample-final
+          path: final/sample-10s.mp4
+          retention-days: 7
