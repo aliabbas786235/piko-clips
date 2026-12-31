@@ -1,0 +1,22 @@
+import {type Sfx, cue} from '../../engine/audio/sfx_api';
+export const SFX: Sfx[] = [
+  cue(0.30, 'pop_soft', 'hook event', 0.3),
+  cue(6.20, 'whoosh_soft', 'ochs event', 0.3),
+  cue(12.92, 'pop', 'fireworks event', 0.3),
+  cue(14.00, 'pop_soft', 'fireworks extra', 0.25),
+  cue(15.20, 'pop', 'fireworks extra', 0.25),
+  cue(20.40, 'swish', 'ash event', 0.3),
+  cue(23.88, 'stamp', 'ban event', 0.3),
+  cue(27.94, 'pop_soft', 'laugh event', 0.3),
+  cue(30.52, 'whoosh', 'sailors event', 0.3),
+  cue(32.40, 'ding', 'sailors extra', 0.25),
+  cue(37.95, 'chime_down', 'lost event', 0.3),
+  cue(40.93, 'click', 'build event', 0.3),
+  cue(42.61, 'pop_soft', 'build extra', 0.25),
+  cue(46.91, 'tick', 'drop event', 0.3),
+  cue(48.29, 'tick', 'drop extra', 0.25),
+  cue(49.79, 'chime_up', 'drop extra', 0.25),
+  cue(54.62, 'chime_up', 'never event', 0.3),
+  cue(61.28, 'ding', 'today event', 0.3),
+  cue(64.45, 'whoosh_soft', 'ending event', 0.3),
+];
