@@ -1,0 +1,43 @@
+name: Compile Piko Scenes
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "piko-scenes/**"
+      - ".github/workflows/piko-scenes.yml"
+
+jobs:
+  compile:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download pinned Sanny Builder
+        shell: pwsh
+        run: |
+          Invoke-WebRequest "https://public.sannybuilder.com/archive/SannyBuilder-v4.2.0.zip" -OutFile sanny.zip
+          $actual = (Get-FileHash sanny.zip -Algorithm SHA256).Hash.ToLowerInvariant()
+          if ($actual -ne "4aceb1c1e430e57bc57216fbe95a3eac1829f2bd982ba19d99bb147caa4b33e6") {
+            throw "Sanny Builder checksum mismatch: $actual"
+          }
+          Expand-Archive sanny.zip -DestinationPath sanny
+          git clone https://github.com/sannybuilder/library.git sblib
+          git -C sblib checkout 004ccde253d158d7f0e4a6ec7ef4ba720d09f481
+          $sa = Get-ChildItem sblib -Recurse -Filter sa.json | Select-Object -First 1
+          Write-Host "sa.json: $($sa.FullName)"
+          Copy-Item $sa.FullName sanny/data/sa_sbl/sa.json -Force
+
+      - name: Compile PikoScenes
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force out | Out-Null
+          & ./sanny/sanny.exe --compile piko-scenes/PikoScenes.txt out/PikoScenes.cs --no-splash --mode sa_sbl -o Compiler::CheckConditions 1 -o Compiler::CheckLocalVariables 1
+          if (Test-Path sanny/compile.log) { Get-Content sanny/compile.log }
+          if (-not (Test-Path out/PikoScenes.cs)) { throw "Compile failed, no .cs produced" }
+          Get-Item out/PikoScenes.cs | Select-Object Name, Length
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: piko-scenes
+          path: out/PikoScenes.cs
