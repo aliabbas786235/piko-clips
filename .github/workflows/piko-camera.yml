@@ -34,8 +34,11 @@ jobs:
         shell: pwsh
         run: |
           New-Item -ItemType Directory -Force out | Out-Null
-          & ./sanny/sanny.exe --compile piko-camera/PikoCamera.txt out/PikoCamera.cs --no-splash --mode sa_sbl -o Compiler::CheckConditions 1 -o Compiler::CheckLocalVariables 1
-          if (Test-Path sanny/compile.log) { Get-Content sanny/compile.log }
+          $src = (Resolve-Path piko-camera/PikoCamera.txt).Path
+          $dst = Join-Path (Resolve-Path out).Path "PikoCamera.cs"
+          $proc = Start-Process ./sanny/sanny.exe -ArgumentList "--compile",$src,$dst,"--no-splash","--mode","sa_sbl","-o","Compiler::CheckConditions","1","-o","Compiler::CheckLocalVariables","1" -Wait -PassThru -NoNewWindow
+          Write-Host "sanny exit code: $($proc.ExitCode)"
+          Get-ChildItem -Recurse -Filter *.log | ForEach-Object { Write-Host "LOG: $($_.FullName)"; Get-Content $_.FullName }
           if (-not (Test-Path out/PikoCamera.cs)) { throw "Compile failed, no .cs produced" }
           Get-Item out/PikoCamera.cs | Select-Object Name, Length
 
