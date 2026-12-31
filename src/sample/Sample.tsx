@@ -21,9 +21,9 @@ type V3 = [number, number, number];
 const CamRig: React.FC<{t: number}> = ({t}) => {
   const {camera} = useThree();
   const c = camera as THREE.PerspectiveCamera;
-  c.fov = 55; c.near = 0.1; c.far = 200;
+  c.fov = 55; c.near = 0.1; c.far = 200; c.layers.enable(3);
   let p: V3, l: V3;
-  if (t < 3.5) { const k = sm(t / 3.5); p = [lp(0.5, -2.0, k), lp(1.7, 2.5, k), lp(15.5, 12, k)]; l = [0, lp(3.9, 5.2, k), -10]; }
+  if (t < 3.5) { const k = sm(t / 3.5); p = [lp(0.5, -2.0, k), lp(1.7, 2.5, k), lp(15.5, 12, k)]; l = [0, lp(4.4, 5.4, k), -10]; }
   else if (t < 7) { const k = sm((t - 3.5) / 3.5); p = [lp(-2.5, 2.5, k), lp(1.1, 1.9, k), lp(12.5, 11, k)]; l = [lp(-1, 1, k), 6.2, -10]; }
   else { const k = sm((t - 7) / 3); p = [lp(-4.5, 2.5, k), lp(2.3, 3.0, k), lp(16, 14.5, k)]; l = [lp(-0.5, 1, k), 3.6, -6]; }
   c.position.set(...p); c.lookAt(...l); c.updateProjectionMatrix();
@@ -121,7 +121,7 @@ const Ball: React.FC<{p: V3; r?: number}> = ({p, r = 1.25}) => {
 // ---------- scene 1: Times Square ----------
 const Scene1: React.FC<{t: number; f: number}> = ({t, f}) => {
   const k = cl(t / 3.5);
-  const ballY = lp(13.5, 10.6, sm(k));
+  const ballY = lp(12.2, 9.8, sm(k));
   const crowd: any[] = [
     ['goldman', -2.7, 7.2, 'cheer', 'grin'], ['woman', -1.3, 7.9, 'point', 'happy'],
     ['youngman', 0.3, 7.0, 'cheer', 'happy'], ['youngwoman', 1.8, 8.0, 'wave', 'grin'],
@@ -156,10 +156,10 @@ const Scene1: React.FC<{t: number; f: number}> = ({t, f}) => {
     <Building p={[0, 8, -24]} w={7} h={16} d={6} col="#343a63" seed={31} sign="#ff2e4d" />
     <mesh position={[0, 17.6, -24]}><boxGeometry args={[3.4, 3.2, 3.4]} /><meshStandardMaterial color="#262b4d" roughness={0.8} /></mesh>
     <mesh position={[0, 21.5, -24]}><cylinderGeometry args={[0.09, 0.09, 5, 10]} /><meshStandardMaterial color="#9aa2c4" metalness={0.7} roughness={0.35} /></mesh>
-    <Ball p={[0, ballY + 2.6, -23.4]} r={1.9} />
+    <Ball p={[0, ballY, -22.6]} r={2.0} />
     {/* cars moving */}
-    <Car p={[-2.2, 0, lp(9, -13, k)]} col="#d7263d" />
-    <Car p={[2.3, 0, lp(-11, 8, k)]} col="#1f6fd6" ry={Math.PI} />
+    <Car p={[-2.4, 0, lp(10, -13, k)]} col="#d7263d" ry={0.30} />
+    <Car p={[2.5, 0, lp(-11, 9, k)]} col="#1f6fd6" ry={Math.PI - 0.30} />
     <Car p={[-2.3, 0, lp(-4, -20, k)]} col="#f2b234" />
     <Lamp p={[-4.9, 0, 3]} /><Lamp p={[4.9, 0, -1]} /><Lamp p={[-4.9, 0, -6]} /><Lamp p={[4.9, 0, -10]} />
     {crowd.map(([who, x, z, act, expr], i) => (
@@ -180,7 +180,7 @@ const Burst: React.FC<{c: V3; t0: number; t: number; col: string; seed: number}>
   return (<group position={c}>
     {parts.map((v, i) => {
       const x = v[0] * age, y = v[1] * age - 1.5 * age * age, z = v[2] * age;
-      return (<mesh key={i} position={[x, y, z]}><sphereGeometry args={[0.15 * fade + 0.05, 8, 8]} />
+      return (<mesh key={i} position={[x, y, z]}><sphereGeometry args={[0.21 * fade + 0.06, 8, 8]} />
         <meshBasicMaterial color={i % 4 ? col : '#ffffff'} transparent opacity={fade} /></mesh>);
     })}
     <pointLight intensity={55 * fade} distance={30} decay={1.7} color={col} />
@@ -224,10 +224,10 @@ const Scene2: React.FC<{t: number; f: number}> = ({t, f}) => {
       return (<mesh key={i} position={[x, 12.5 + age * 11, -20]}><sphereGeometry args={[0.13, 10, 10]} />
         <meshBasicMaterial color="#ffe9a8" /></mesh>);
     })}
-    <Burst c={[-3.2, 18.5, -20]} t0={4.0} t={t} col="#ff4d8d" seed={1} />
-    <Burst c={[2.6, 19.5, -21]} t0={4.9} t={t} col="#37c8ff" seed={2} />
-    <Burst c={[-1, 17.5, -19]} t0={5.8} t={t} col="#ffd21f" seed={3} />
-    <Burst c={[4, 18.8, -20]} t0={6.5} t={t} col="#7dff6a" seed={4} />
+    <Burst c={[-3.2, 16.5, -19]} t0={4.0} t={t} col="#ff4d8d" seed={1} />
+    <Burst c={[2.6, 17.5, -20]} t0={4.9} t={t} col="#37c8ff" seed={2} />
+    <Burst c={[-1, 15.8, -18]} t0={5.8} t={t} col="#ffd21f" seed={3} />
+    <Burst c={[4, 16.8, -19]} t0={6.5} t={t} col="#7dff6a" seed={4} />
     {/* falling hot ash */}
     {ash.map((a, i) => {
       const y = 13 - ((lt * a.sp + a.off) % 13);
@@ -357,7 +357,7 @@ const Captions: React.FC<{t: number; width: number; height: number}> = ({t, widt
   const chars = WORDS.slice(a, b + 1).reduce((n, w) => n + w[0].length + 1, 0);
   const fs = (chars > 19 ? 76 : chars > 15 ? 88 : 98) * k;
   return (
-    <div style={{position: 'absolute', left: 0, right: 0, top: height * 0.82, transform: 'translateY(-50%)',
+    <div style={{position: 'absolute', left: 0, right: 0, top: height * 0.885, transform: 'translateY(-50%)',
       display: 'flex', justifyContent: 'center', alignItems: 'baseline', gap: 26 * k, padding: `0 ${36 * k}px`,
       fontFamily: '"Archivo Black", Impact, sans-serif', fontSize: fs, lineHeight: 1.08, whiteSpace: 'nowrap'}}>
       {WORDS.slice(a, b + 1).map((w, i) => {
