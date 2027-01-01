@@ -4,12 +4,8 @@ on:
   workflow_dispatch:
   push:
     paths:
-      - "piko-scenes/**"
+      - "piko-scenes/PikoScenes.txt"
       - ".github/workflows/piko-scenes.yml"
-    paths-ignore:
-      - "piko-scenes/PikoScenes.cs"
-      - "piko-scenes/version.txt"
-      - "piko-scenes/compile-log.txt"
 
 permissions:
   contents: write
