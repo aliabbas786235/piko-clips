@@ -16,6 +16,7 @@ int latch6 = false
 int latchUp = false
 int latchDown = false
 int latchEnter = false
+int drawnSel = 0
 int a1 = 0
 int a2 = 0
 int a3 = 0
@@ -29,7 +30,7 @@ while true
     wait {time} 0
 
     if
-        is_key_pressed {keyCode} KeyCode.F6
+        is_key_pressed {keyCode} 117
     then
         if
             latch6 == false
@@ -41,6 +42,7 @@ while true
                 menuOpen = true
             else
                 menuOpen = false
+                drawnSel = 0
             end
         end
     else
@@ -50,10 +52,15 @@ while true
     if
         menuOpen == true
     then
-        DRAW_MENU(sel)
+        if
+            drawnSel <> sel
+        then
+            drawnSel = sel
+            DRAW_MENU(sel)
+        end
 
         if
-            is_key_pressed {keyCode} KeyCode.Up
+            is_key_pressed {keyCode} 38
         then
             if
                 latchUp == false
@@ -71,7 +78,7 @@ while true
         end
 
         if
-            is_key_pressed {keyCode} KeyCode.Down
+            is_key_pressed {keyCode} 40
         then
             if
                 latchDown == false
@@ -89,13 +96,14 @@ while true
         end
 
         if
-            is_key_pressed {keyCode} KeyCode.Return
+            is_key_pressed {keyCode} 13
         then
             if
                 latchEnter == false
             then
                 latchEnter = true
                 menuOpen = false
+                drawnSel = 0
                 if
                     sel == 13
                 then
@@ -103,7 +111,7 @@ while true
                     restore_camera_jumpcut
                     set_camera_behind_player
                     freeze_char_position $scplayer {state} false
-                    print_help_string {text} "~r~Scene band. Sab saaf ho gaya."
+                    print_string_now {text} "~r~Scene band. Sab saaf ho gaya." {time} 4000
                 else
                     CLEANUP()
                     RUN_SCENE(sel)
@@ -122,103 +130,198 @@ function CLEANUP()
     if
         a1 <> 0
     then
-        delete_char a1
+        if
+            does_char_exist a1
+        then
+            delete_char a1
+        end
         a1 = 0
     end
     if
         a2 <> 0
     then
-        delete_char a2
+        if
+            does_char_exist a2
+        then
+            delete_char a2
+        end
         a2 = 0
     end
     if
         a3 <> 0
     then
-        delete_char a3
+        if
+            does_char_exist a3
+        then
+            delete_char a3
+        end
         a3 = 0
     end
     if
         a4 <> 0
     then
-        delete_char a4
+        if
+            does_char_exist a4
+        then
+            delete_char a4
+        end
         a4 = 0
     end
     if
         c1 <> 0
     then
-        delete_car c1
+        if
+            does_vehicle_exist c1
+        then
+            delete_car c1
+        end
         c1 = 0
     end
 end
 
 
-function SPAWN_SCI(x: float, y: float, z: float, heading: float, animId: int): int
-    int h = 0
-    request_model {modelId} 70
-    load_all_models_now
-    h = create_char {pedType} PedType.CivMale {modelId} 70 {pos} x y z
-    set_char_heading h {heading} heading
-    mark_model_as_no_longer_needed {modelId} 70
+function WAIT_MODEL(modelNum: int): int
+    int tries = 0
+    request_model {modelId} modelNum
+    while true
+        wait {time} 0
+        if
+            has_model_loaded {modelId} modelNum
+        then
+            return true
+        end
+        tries += 1
+        if
+            tries > 300
+        then
+            return false
+        end
+    end
+end
+
+
+function PLAY_ANIM(h: int, animId: int)
+    int tries = 0
     if
-        animId == 1
+        h == 0
     then
-        task_play_anim h {animationName} "IDLE_chat" {animationFile} "PED" {blendSpeed} 4.0 {loop} true {lockX} false {lockY} false {keepLastFrame} false {time} -1
+        return
     end
     if
         animId == 2
     then
         request_animation {animationFile} "SMOKING"
-        load_all_models_now
+        while true
+            wait {time} 0
+            if
+                has_animation_loaded {animationFile} "SMOKING"
+            then
+                break
+            end
+            tries += 1
+            if
+                tries > 300
+            then
+                return
+            end
+        end
         task_play_anim h {animationName} "M_smklean_loop" {animationFile} "SMOKING" {blendSpeed} 4.0 {loop} true {lockX} false {lockY} false {keepLastFrame} false {time} -1
+        return
     end
     if
         animId == 3
     then
         request_animation {animationFile} "PHONE"
-        load_all_models_now
+        while true
+            wait {time} 0
+            if
+                has_animation_loaded {animationFile} "PHONE"
+            then
+                break
+            end
+            tries += 1
+            if
+                tries > 300
+            then
+                return
+            end
+        end
         task_play_anim h {animationName} "phone_talk" {animationFile} "PHONE" {blendSpeed} 4.0 {loop} true {lockX} false {lockY} false {keepLastFrame} false {time} -1
+        return
     end
     if
         animId == 4
     then
         task_play_anim h {animationName} "WALK_civi" {animationFile} "PED" {blendSpeed} 4.0 {loop} true {lockX} false {lockY} false {keepLastFrame} false {time} -1
+        return
     end
     if
         animId == 5
     then
         task_play_anim h {animationName} "RUN_civi" {animationFile} "PED" {blendSpeed} 4.0 {loop} true {lockX} false {lockY} false {keepLastFrame} false {time} -1
+        return
     end
     if
         animId == 6
     then
         task_play_anim h {animationName} "SEAT_idle" {animationFile} "PED" {blendSpeed} 4.0 {loop} true {lockX} false {lockY} false {keepLastFrame} false {time} -1
+        return
     end
+    task_play_anim h {animationName} "IDLE_chat" {animationFile} "PED" {blendSpeed} 4.0 {loop} true {lockX} false {lockY} false {keepLastFrame} false {time} -1
+end
+
+
+function SPAWN_SCI(x: float, y: float, z: float, heading: float, animId: int): int
+    int h = 0
+    int ok = 0
+    ok = WAIT_MODEL(70)
+    if
+        ok == false
+    then
+        return 0
+    end
+    h = create_char {pedType} PedType.CivMale {modelId} 70 {pos} x y z
+    set_char_heading h {heading} heading
+    mark_model_as_no_longer_needed {modelId} 70
+    PLAY_ANIM(h, animId)
     return h
 end
 
 
 function SPAWN_SWEET(x: float, y: float, z: float, heading: float, animId: int): int
     int h = 0
-    request_model {modelId} 270
-    load_all_models_now
-    h = create_char {pedType} PedType.CivMale {modelId} 270 {pos} x y z
-    set_char_heading h {heading} heading
-    mark_model_as_no_longer_needed {modelId} 270
-    if
-        animId == 6
-    then
-        task_play_anim h {animationName} "SEAT_idle" {animationFile} "PED" {blendSpeed} 4.0 {loop} true {lockX} false {lockY} false {keepLastFrame} false {time} -1
-    else
-        task_play_anim h {animationName} "IDLE_chat" {animationFile} "PED" {blendSpeed} 4.0 {loop} true {lockX} false {lockY} false {keepLastFrame} false {time} -1
+    int tries = 0
+    load_special_actor {name} "SWEET" {slot} 1
+    while true
+        wait {time} 0
+        if
+            has_model_loaded {modelId} 290
+        then
+            break
+        end
+        tries += 1
+        if
+            tries > 300
+        then
+            return 0
+        end
     end
+    h = create_char {pedType} PedType.CivMale {modelId} 290 {pos} x y z
+    set_char_heading h {heading} heading
+    PLAY_ANIM(h, animId)
     return h
 end
 
 
 function SPAWN_CAR(modelNum: int, x: float, y: float, z: float, heading: float): int
     int h = 0
-    request_model {modelId} modelNum
-    load_all_models_now
+    int ok = 0
+    ok = WAIT_MODEL(modelNum)
+    if
+        ok == false
+    then
+        return 0
+    end
     h = create_car {modelId} modelNum {pos} x y z
     set_car_heading h {heading} heading
     mark_model_as_no_longer_needed {modelId} modelNum
@@ -257,7 +360,7 @@ function RUN_SCENE(sceneNum: int)
         z += 18.0
         set_fixed_camera_position {xyz} x y z {ypr} 0.0 0.0 0.0
         point_camera_at_point {xyz} bx by bz {switchStyle} SwitchType.JumpCut
-        print_help_string {text} "~g~Scene 1: Big Ear Night~n~~w~Record karo. F6 = menu"
+        print_string_now {text} "~g~Scene 1: Big Ear Night~n~~w~Record karo. F6 = menu" {time} 4000
     end
 
     if
@@ -285,7 +388,7 @@ function RUN_SCENE(sceneNum: int)
         x = bx
         x += 15.0
         point_camera_at_point {xyz} x by bz {switchStyle} SwitchType.JumpCut
-        print_help_string {text} "~g~Scene 2: Scientists Talk~n~~w~Ek baat kar raha, ek cigarette, ek phone par"
+        print_string_now {text} "~g~Scene 2: Scientists Talk~n~~w~Ek baat kar raha, ek cigarette, ek phone par" {time} 4000
     end
 
     if
@@ -307,7 +410,7 @@ function RUN_SCENE(sceneNum: int)
         z = bz
         z += 1.4
         point_camera_at_point {xyz} x by z {switchStyle} SwitchType.JumpCut
-        print_help_string {text} "~g~Scene 3: Scientist Close~n~~w~Chehre ka close shot"
+        print_string_now {text} "~g~Scene 3: Scientist Close~n~~w~Chehre ka close shot" {time} 4000
     end
 
     if
@@ -327,7 +430,7 @@ function RUN_SCENE(sceneNum: int)
         z += 10.0
         set_fixed_camera_position {xyz} x y z {ypr} 0.0 0.0 0.0
         point_camera_at_point {xyz} bx by bz {switchStyle} SwitchType.JumpCut
-        print_help_string {text} "~g~Scene 4: Desert Storm~n~~w~Toofaan aur bijli"
+        print_string_now {text} "~g~Scene 4: Desert Storm~n~~w~Toofaan aur bijli" {time} 4000
     end
 
     if
@@ -352,7 +455,7 @@ function RUN_SCENE(sceneNum: int)
         z = bz
         z += 25.0
         point_camera_at_point {xyz} bx by z {switchStyle} SwitchType.JumpCut
-        print_help_string {text} "~g~Scene 5: Plane Over Dish~n~~w~Plane dish ke upar"
+        print_string_now {text} "~g~Scene 5: Plane Over Dish~n~~w~Plane dish ke upar" {time} 4000
     end
 
     if
@@ -382,7 +485,7 @@ function RUN_SCENE(sceneNum: int)
         x = bx
         x += 16.0
         point_camera_at_point {xyz} x by bz {switchStyle} SwitchType.JumpCut
-        print_help_string {text} "~g~Scene 6: Morning Arrival~n~~w~Gaari aayi, scientist andar ja rahe"
+        print_string_now {text} "~g~Scene 6: Morning Arrival~n~~w~Gaari aayi, scientist andar ja rahe" {time} 4000
     end
 
     if
@@ -408,7 +511,7 @@ function RUN_SCENE(sceneNum: int)
         x = bx
         x += 14.0
         point_camera_at_point {xyz} x by bz {switchStyle} SwitchType.JumpCut
-        print_help_string {text} "~g~Scene 7: Lunch Workers~n~~w~Dopahar, workers bahar"
+        print_string_now {text} "~g~Scene 7: Lunch Workers~n~~w~Dopahar, workers bahar" {time} 4000
     end
 
     if
@@ -430,7 +533,7 @@ function RUN_SCENE(sceneNum: int)
         z = bz
         z += 1.0
         point_camera_at_point {xyz} x by z {switchStyle} SwitchType.JumpCut
-        print_help_string {text} "~g~Scene 8: Sweet Lunch~n~~w~Sweet betha camera ko dekh raha"
+        print_string_now {text} "~g~Scene 8: Sweet Lunch~n~~w~Sweet betha camera ko dekh raha" {time} 4000
     end
 
     if
@@ -460,7 +563,7 @@ function RUN_SCENE(sceneNum: int)
         x = bx
         x += 17.0
         point_camera_at_point {xyz} x by bz {switchStyle} SwitchType.JumpCut
-        print_help_string {text} "~g~Scene 9: Detector Van~n~~w~Van aayi, naya detector"
+        print_string_now {text} "~g~Scene 9: Detector Van~n~~w~Van aayi, naya detector" {time} 4000
     end
 
     if
@@ -483,7 +586,7 @@ function RUN_SCENE(sceneNum: int)
         x = bx
         x += 14.0
         point_camera_at_point {xyz} x by bz {switchStyle} SwitchType.JumpCut
-        print_help_string {text} "~g~Scene 10: Night Signal Run~n~~w~Scientist bhaag raha hai"
+        print_string_now {text} "~g~Scene 10: Night Signal Run~n~~w~Scientist bhaag raha hai" {time} 4000
     end
 
     if
@@ -506,7 +609,7 @@ function RUN_SCENE(sceneNum: int)
         x = bx
         x += 14.0
         point_camera_at_point {xyz} x by bz {switchStyle} SwitchType.JumpCut
-        print_help_string {text} "~g~Scene 11: Kitchen Door~n~~w~Kitchen andar ka shot alag film karna"
+        print_string_now {text} "~g~Scene 11: Kitchen Door~n~~w~Kitchen andar ka shot alag film karna" {time} 4000
     end
 
     if
@@ -532,7 +635,7 @@ function RUN_SCENE(sceneNum: int)
         x = bx
         x += 14.0
         point_camera_at_point {xyz} x by bz {switchStyle} SwitchType.JumpCut
-        print_help_string {text} "~g~Scene 12: Ending Point~n~~w~Sweet aur scientists, dish peeche"
+        print_string_now {text} "~g~Scene 12: Ending Point~n~~w~Sweet aur scientists, dish peeche" {time} 4000
     end
 
 end
@@ -542,66 +645,66 @@ function DRAW_MENU(sel: int)
     if
         sel == 1
     then
-        print_help_string {text} "~y~PIKO SCENES 1/13~n~~g~> 1 Big Ear Night~n~~w~Up/Down chuno, Enter chalao, F6 band"
+        print_string_now {text} "~y~PIKO SCENES 1/13~n~~g~> 1 Big Ear Night~n~~w~Up/Down chuno, Enter chalao, F6 band" {time} 4000
     end
     if
         sel == 2
     then
-        print_help_string {text} "~y~PIKO SCENES 2/13~n~~g~> 2 Scientists Talk~n~~w~Up/Down chuno, Enter chalao, F6 band"
+        print_string_now {text} "~y~PIKO SCENES 2/13~n~~g~> 2 Scientists Talk~n~~w~Up/Down chuno, Enter chalao, F6 band" {time} 4000
     end
     if
         sel == 3
     then
-        print_help_string {text} "~y~PIKO SCENES 3/13~n~~g~> 3 Scientist Close~n~~w~Up/Down chuno, Enter chalao, F6 band"
+        print_string_now {text} "~y~PIKO SCENES 3/13~n~~g~> 3 Scientist Close~n~~w~Up/Down chuno, Enter chalao, F6 band" {time} 4000
     end
     if
         sel == 4
     then
-        print_help_string {text} "~y~PIKO SCENES 4/13~n~~g~> 4 Desert Storm~n~~w~Up/Down chuno, Enter chalao, F6 band"
+        print_string_now {text} "~y~PIKO SCENES 4/13~n~~g~> 4 Desert Storm~n~~w~Up/Down chuno, Enter chalao, F6 band" {time} 4000
     end
     if
         sel == 5
     then
-        print_help_string {text} "~y~PIKO SCENES 5/13~n~~g~> 5 Plane Over Dish~n~~w~Up/Down chuno, Enter chalao, F6 band"
+        print_string_now {text} "~y~PIKO SCENES 5/13~n~~g~> 5 Plane Over Dish~n~~w~Up/Down chuno, Enter chalao, F6 band" {time} 4000
     end
     if
         sel == 6
     then
-        print_help_string {text} "~y~PIKO SCENES 6/13~n~~g~> 6 Morning Arrival~n~~w~Up/Down chuno, Enter chalao, F6 band"
+        print_string_now {text} "~y~PIKO SCENES 6/13~n~~g~> 6 Morning Arrival~n~~w~Up/Down chuno, Enter chalao, F6 band" {time} 4000
     end
     if
         sel == 7
     then
-        print_help_string {text} "~y~PIKO SCENES 7/13~n~~g~> 7 Lunch Workers~n~~w~Up/Down chuno, Enter chalao, F6 band"
+        print_string_now {text} "~y~PIKO SCENES 7/13~n~~g~> 7 Lunch Workers~n~~w~Up/Down chuno, Enter chalao, F6 band" {time} 4000
     end
     if
         sel == 8
     then
-        print_help_string {text} "~y~PIKO SCENES 8/13~n~~g~> 8 Sweet Lunch~n~~w~Up/Down chuno, Enter chalao, F6 band"
+        print_string_now {text} "~y~PIKO SCENES 8/13~n~~g~> 8 Sweet Lunch~n~~w~Up/Down chuno, Enter chalao, F6 band" {time} 4000
     end
     if
         sel == 9
     then
-        print_help_string {text} "~y~PIKO SCENES 9/13~n~~g~> 9 Detector Van~n~~w~Up/Down chuno, Enter chalao, F6 band"
+        print_string_now {text} "~y~PIKO SCENES 9/13~n~~g~> 9 Detector Van~n~~w~Up/Down chuno, Enter chalao, F6 band" {time} 4000
     end
     if
         sel == 10
     then
-        print_help_string {text} "~y~PIKO SCENES 10/13~n~~g~> 10 Night Signal Run~n~~w~Up/Down chuno, Enter chalao, F6 band"
+        print_string_now {text} "~y~PIKO SCENES 10/13~n~~g~> 10 Night Signal Run~n~~w~Up/Down chuno, Enter chalao, F6 band" {time} 4000
     end
     if
         sel == 11
     then
-        print_help_string {text} "~y~PIKO SCENES 11/13~n~~g~> 11 Kitchen Door~n~~w~Up/Down chuno, Enter chalao, F6 band"
+        print_string_now {text} "~y~PIKO SCENES 11/13~n~~g~> 11 Kitchen Door~n~~w~Up/Down chuno, Enter chalao, F6 band" {time} 4000
     end
     if
         sel == 12
     then
-        print_help_string {text} "~y~PIKO SCENES 12/13~n~~g~> 12 Ending Point~n~~w~Up/Down chuno, Enter chalao, F6 band"
+        print_string_now {text} "~y~PIKO SCENES 12/13~n~~g~> 12 Ending Point~n~~w~Up/Down chuno, Enter chalao, F6 band" {time} 4000
     end
     if
         sel == 13
     then
-        print_help_string {text} "~y~PIKO SCENES 13/13~n~~r~> 13 Scene Band Karo~n~~w~Up/Down chuno, Enter chalao, F6 band"
+        print_string_now {text} "~y~PIKO SCENES 13/13~n~~r~> 13 Scene Band Karo~n~~w~Up/Down chuno, Enter chalao, F6 band" {time} 4000
     end
 end
